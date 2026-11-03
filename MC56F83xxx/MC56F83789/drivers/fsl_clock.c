@@ -1,5 +1,5 @@
 /*
- * Copyright 2020-2022 NXP
+ * Copyright 2020-2022, 2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -168,7 +168,11 @@ static uint32_t CLOCK_GetPllDiv2Freq(void)
     {
         uint32_t u32MstrOsc = CLOCK_GetMstrOscFreq();
         uint16_t u16PllDiv  = ((OCCS->DIVBY & OCCS_DIVBY_PLLDB_MASK) >> OCCS_DIVBY_PLLDB_SHIFT) + 1U;
-        u32Freq             = u32MstrOsc * ((uint32_t)u16PllDiv) / 2UL;
+
+        assert(u16PllDiv != 0U);
+        assert(u32MstrOsc <= (UINT32_MAX / (uint32_t)u16PllDiv));
+
+        u32Freq = u32MstrOsc * ((uint32_t)u16PllDiv) / 2UL;
     }
     return u32Freq;
 }
@@ -211,6 +215,8 @@ static uint32_t CLOCK_GetMstr2xFreq(void)
  */
 static uint32_t CLOCK_GetQsciFreq(clock_ip_name_t eQsciClkName)
 {
+    assert((eQsciClkName == kCLOCK_QSCI0) || (eQsciClkName == kCLOCK_QSCI1) || (eQsciClkName == kCLOCK_QSCI2));
+
     uint32_t u32Freq     = CLOCK_GetFreq(kCLOCK_Bus2xClk);
     uint16_t u16BitIndex = SIM_PCR_SCI0_CR_SHIFT + (uint16_t)eQsciClkName - (uint16_t)kCLOCK_QSCI0;
 
