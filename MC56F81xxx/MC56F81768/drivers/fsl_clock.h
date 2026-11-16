@@ -1,5 +1,5 @@
 /*
- * Copyright 2020-2023 NXP
+ * Copyright 2020-2023, 2026 NXP
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -29,7 +29,10 @@
  * @defgroup clock_driver_log Driver Change Log
  * @ingroup clock
  * @{
- * Current CLOCK driver version is 2.2.0
+ * Current CLOCK driver version is 2.2.1
+ *
+ * - 2.2.1
+ *   - Fixed CERT-C INT30-C unsigned wrap and INT31-C narrowing-cast MSG violations.
  *
  * - 2.2.0
  *   - Update to support silicon revision 1
@@ -63,8 +66,8 @@
 
 /*! @name Driver version */
 /*@{*/
-/*! @brief CLOCK driver version 2.2.0. */
-#define FSL_CLOCK_DRIVER_VERSION (MAKE_VERSION(2, 2, 0))
+/*! @brief CLOCK driver version 2.2.1. */
+#define FSL_CLOCK_DRIVER_VERSION (MAKE_VERSION(2, 2, 1))
 /*@}*/
 
 /*! Definition for delay API in clock driver, users can redefine it. */
@@ -460,7 +463,7 @@ static inline void CLOCK_EnableClock(clock_ip_name_t eIpClkName)
     if (eIpClkName != kCLOCK_NOGATE)
     {
         ((volatile uint16_t *)(&(SIM->PCE0)))[CLK_GATE_GET_REG_INDEX(eIpClkName)] |=
-            (uint16_t)(1UL << CLK_GATE_GET_BIT_INDEX(eIpClkName));
+            (uint16_t)(1U << CLK_GATE_GET_BIT_INDEX(eIpClkName));
     }
 }
 
@@ -475,7 +478,7 @@ static inline void CLOCK_DisableClock(clock_ip_name_t eIpClkName)
     if (eIpClkName != kCLOCK_NOGATE)
     {
         ((volatile uint16_t *)(&(SIM->PCE0)))[CLK_GATE_GET_REG_INDEX(eIpClkName)] &=
-            ~((uint16_t)(1UL << CLK_GATE_GET_BIT_INDEX(eIpClkName)));
+            ~((uint16_t)(1U << CLK_GATE_GET_BIT_INDEX(eIpClkName)));
     }
 }
 
@@ -490,7 +493,7 @@ static inline void CLOCK_EnableClockInStopMode(clock_ip_name_t eIpClkName)
     if (eIpClkName != kCLOCK_NOGATE)
     {
         ((volatile uint16_t *)(&(SIM->SD0)))[CLK_GATE_GET_REG_INDEX(eIpClkName)] |=
-            (uint16_t)(1UL << CLK_GATE_GET_BIT_INDEX(eIpClkName));
+            (uint16_t)(1U << CLK_GATE_GET_BIT_INDEX(eIpClkName));
     }
 }
 
@@ -505,7 +508,7 @@ static inline void CLOCK_DisableClockInStopMode(clock_ip_name_t eIpClkName)
     if (eIpClkName != kCLOCK_NOGATE)
     {
         ((volatile uint16_t *)(&(SIM->SD0)))[CLK_GATE_GET_REG_INDEX(eIpClkName)] &=
-            ~((uint16_t)(1UL << CLK_GATE_GET_BIT_INDEX(eIpClkName)));
+            ~((uint16_t)(1U << CLK_GATE_GET_BIT_INDEX(eIpClkName)));
     }
 }
 
@@ -522,11 +525,11 @@ static inline void CLOCK_ConfigQsciClockSrc(clock_ip_name_t eQsciClkName, clock_
     assert((eQsciClkName <= kCLOCK_QSCI0) && (eQsciClkName >= kCLOCK_QSCI1));
     if (kCLOCK_IPClkSrc_Bus2xClk == eClkSrc)
     {
-        SIM->PCR |= (uint16_t)(1UL << (SIM_PCR_SCI0_CR_SHIFT + (uint16_t)eQsciClkName - (uint16_t)kCLOCK_QSCI0));
+        SIM->PCR |= (uint16_t)(1U << (SIM_PCR_SCI0_CR_SHIFT + (uint16_t)eQsciClkName - (uint16_t)kCLOCK_QSCI0));
     }
     else
     {
-        SIM->PCR &= ~((uint16_t)(1UL << (SIM_PCR_SCI0_CR_SHIFT + (uint16_t)eQsciClkName - (uint16_t)kCLOCK_QSCI0)));
+        SIM->PCR &= ~((uint16_t)(1U << (SIM_PCR_SCI0_CR_SHIFT + (uint16_t)eQsciClkName - (uint16_t)kCLOCK_QSCI0)));
     }
 }
 
@@ -581,11 +584,11 @@ static inline void CLOCK_ConfigI2cClockSrc(clock_ip_name_t eLpi2cClkName, clock_
     assert((eLpi2cClkName <= kCLOCK_LPI2C1) && (eLpi2cClkName >= kCLOCK_LPI2C0));
     if (kCLOCK_IPClkSrc_Bus2xClk == eClkSrc)
     {
-        SIM->PCR |= (uint16_t)(1UL << ((uint16_t)eLpi2cClkName - (uint16_t)kCLOCK_LPI2C0 + SIM_PCR_LPI2C0_CR_SHIFT));
+        SIM->PCR |= (uint16_t)(1U << ((uint16_t)eLpi2cClkName - (uint16_t)kCLOCK_LPI2C0 + SIM_PCR_LPI2C0_CR_SHIFT));
     }
     else
     {
-        SIM->PCR &= ~((uint16_t)(1UL << ((uint16_t)eLpi2cClkName - (uint16_t)kCLOCK_LPI2C0 + SIM_PCR_LPI2C0_CR_SHIFT)));
+        SIM->PCR &= ~((uint16_t)(1U << ((uint16_t)eLpi2cClkName - (uint16_t)kCLOCK_LPI2C0 + SIM_PCR_LPI2C0_CR_SHIFT)));
     }
 }
 

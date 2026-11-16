@@ -29,7 +29,10 @@
  * @defgroup clock_driver_log Driver Change Log
  * @ingroup clock
  * @{
- * Current CLOCK driver version is 2.1.0
+ * Current CLOCK driver version is 2.1.1
+ *
+ * - 2.1.1
+ *   - Fixed CERT-C INT30-C unsigned wrap and INT31-C narrowing-cast MSG violations.
  *
  * - 2.1.0
  *   - Accumulated bug fix
@@ -60,8 +63,8 @@
 
 /*! @name Driver version */
 /*@{*/
-/*! @brief CLOCK driver version 2.1.0. */
-#define FSL_CLOCK_DRIVER_VERSION (MAKE_VERSION(2, 1, 0))
+/*! @brief CLOCK driver version 2.1.1. */
+#define FSL_CLOCK_DRIVER_VERSION (MAKE_VERSION(2, 1, 1))
 /*@}*/
 
 /*! Definition for delay API in clock driver, users can redefine it to the real application. */

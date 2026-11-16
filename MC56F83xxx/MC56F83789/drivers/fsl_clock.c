@@ -168,10 +168,7 @@ static uint32_t CLOCK_GetPllDiv2Freq(void)
     {
         uint32_t u32MstrOsc = CLOCK_GetMstrOscFreq();
         uint16_t u16PllDiv  = ((OCCS->DIVBY & OCCS_DIVBY_PLLDB_MASK) >> OCCS_DIVBY_PLLDB_SHIFT) + 1U;
-
-        assert(u16PllDiv != 0U);
         assert(u32MstrOsc <= (UINT32_MAX / (uint32_t)u16PllDiv));
-
         u32Freq = u32MstrOsc * ((uint32_t)u16PllDiv) / 2UL;
     }
     return u32Freq;

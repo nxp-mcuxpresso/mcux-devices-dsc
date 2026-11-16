@@ -1,5 +1,10 @@
 # CLOCK
 
+## [2.1.1]
+
+- Improvements
+  - Fixed CERT-C INT30-C unsigned wrap and INT31-C narrowing-cast MSG violations.
+
 ## [2.1.0]
 
 - Accumulated bug fix
